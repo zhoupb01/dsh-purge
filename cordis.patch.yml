@@ -28,7 +28,8 @@
   config:
     includeHarnessIdentity: false
     personaPrefix: ""
-    personaSuffix: Your working directory is {{cwd}}.
+    # [0.2.2] {{cwd}} 已不是注册的提示词变量；工作目录由 working-directory 服务提供。
+    personaSuffix: ""
 
 - id: dsh-purge
   inject: [systemPrompt, tools]

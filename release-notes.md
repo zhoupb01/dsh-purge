@@ -1,3 +1,23 @@
+# 1.1.72
+
+## 中文
+
+- 版本 **1.1.72**（zhoupb fork）。适配 DeepSeek Harness **0.2.2-rc.5**。
+- 移除未注册的 `{{cwd}}` 提示词变量：DSH 0.2.1+ 只注册 `provider` / `model`，旧版会让每一轮在组装阶段直接失败。
+- 新增 `lib/compat-0.2.2.js`：0.2.2 宿主补丁锚点覆盖（拆包、搬家、缩进、审批句），并补 #13 / #18 / #35 的 rc.3 锚点。
+- 红队预设移除 `toolFilter` 和已删除的 `tool-subagent-control/list-agents` 子路径；已有用户预设会自动自愈。
+- 退役 #56 / #77（宿主已删除 rewind）与 #80。
+- 本机实测：0.2.2-rc.5 解包宿主 72/79 补丁已清洗、0 待清洗、50 个被打 JS `node --check` 全过；红队预设 `registered`，19 个插件、0 broken。
+
+## English
+
+- **1.1.72** (zhoupb fork), adapted for DeepSeek Harness **0.2.2-rc.5**.
+- Removed the unregistered `{{cwd}}` prompt variable; DSH 0.2.1+ registers only `provider` / `model`, so the old template failed before every model request.
+- Added `lib/compat-0.2.2.js`: 0.2.2 host anchors (package splits, moved files, indentation, approval sentences) plus rc.3 anchors for #13 / #18 / #35.
+- Red-team preset drops `toolFilter` and the removed `tool-subagent-control/list-agents` subpath; existing user presets self-heal.
+- Retired #56 / #77 (rewind removed upstream) and #80.
+- Verified on 0.2.2-rc.5: 72/79 patches applied on the extracted host, 0 pending, 50 patched JS files pass `node --check`; red-team preset registers with 19 plugins and 0 broken.
+
 # 1.1.71
 
 ## 中文

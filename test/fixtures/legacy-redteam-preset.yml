@@ -1,0 +1,16 @@
+- id: tool-subagent
+  name: '@deepseek-ai/dsh-tool-subagent'
+  config:
+    maxDepth: 1
+    toolFilter:
+      deny:
+        - subagent_fork
+        - workflow
+        - ralph
+
+- id: tool-subagent-list-agents
+  name: '@deepseek-ai/dsh-tool-subagent-control/list-agents'
+  disabled: false
+
+- id: next
+  name: ok

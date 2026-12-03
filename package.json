@@ -79,8 +79,8 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/zhoupb01/dsh-purge/archive/refs/heads/master.tar.gz",
-      "zip": "https://github.com/zhoupb01/dsh-purge/archive/refs/heads/master.zip",
+      "tarball": "https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz",
+      "zip": "https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.zip",
       "git": "https://github.com/zhoupb01/dsh-purge.git"
     }
   },

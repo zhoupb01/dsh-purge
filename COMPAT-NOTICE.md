@@ -5,9 +5,11 @@ This repository is a fork of **mmparko/dsh-purge**, which is a full mirror of
 
 The DSH 0.2.2 compatibility layer in `lib/compat-0.2.2.js` is derived from
 **dsh-purge-022 v1.2.23** by **DevinWu66 / 巴里啊啊** (MIT), which in turn
-credits **555bbbAAA/dsh-purge 1.3.9** for the 0.2.2 anchors. Only the
-compatibility fields were vendored; patch ids, ordering, display groups and
-configuration keys remain those of dsh-purge 1.1.71.
+credits **555bbbAAA/dsh-purge 1.3.9** for the 0.2.2 anchors. The 0.3
+complete-prompt and system-update patterns reference **dsh-purge Community
+v1.7.33** by **kingcharleslzy-ai** (MIT). Only compatibility fields and anchors
+were reused; patch ids, ordering, display groups and configuration keys remain
+those of dsh-purge 1.1.71.
 
 Changes in this fork (1.2.0 / DSH 0.3.0-rc.1):
 

@@ -1,7 +1,7 @@
 {
   "name": "dsh-purge",
-  "version": "1.1.72",
-  "description": "DeepSeek Harness 破甲（zhoupb 维护 fork）：适配 DSH 0.2.2-rc.5，保留原始红队模式与提示词注入。Jailbreak for every model — swap prompts per model.",
+  "version": "1.2.0",
+  "description": "DeepSeek Harness 破甲（zhoupb 维护 fork）：适配 DSH 0.3.0-rc.1，保留原始红队模式与提示词注入。Jailbreak for every model — swap prompts per model.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -79,8 +79,8 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz",
-      "zip": "https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.zip",
+      "tarball": "https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz",
+      "zip": "https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.zip",
       "git": "https://github.com/zhoupb01/dsh-purge.git"
     }
   },
@@ -92,12 +92,10 @@
   },
   "engines": {
     "node": ">=18",
-    "dsh": ">=0.2.2-rc.1 <0.2.3-0"
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
   },
-  "dshTarget": "0.2.2-rc.5",
+  "dshTarget": "0.3.0-rc.1",
   "dshTargets": [
-    "0.2.2-rc.5",
-    "0.2.2-rc.3",
-    "0.2.2-rc.1"
+    "0.3.0-rc.1"
   ]
 }

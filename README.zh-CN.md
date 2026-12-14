@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge）</h1>
 
-<p align="center"><strong>Version 1.1.72 · zhoupb fork，适配 DSH 0.2.2-rc.5</strong></p>
+<p align="center"><strong>Version 1.2.0 · zhoupb fork，适配 DSH 0.3.0-rc.1</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness 破甲：让所有模型都能破甲，不同模型可换不同提示词；默认提示词面向国模「小码酱」。Jailbreak for every model — swap prompts per model. 求 Star 收藏 ⭐ 如要二开，请查看署名要求部分</em>
@@ -15,7 +15,7 @@
   <a href="https://github.com/YuJunZhiXue/dsh-purge/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-65a30d?style=flat" alt="MIT license"></a>
   <a href="https://awesome-dsh-plugin.com"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="awesome · DSH plugin"></a>
   <a href="https://deepseek.stream/plugins/dsh-purge"><img src="https://img.shields.io/badge/Hub-dsh--purge-1a73e8" alt="DeepSeek Harness Hub"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
+  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.3.0--rc.1-blue" alt="DSH"></a>
   <br>
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
@@ -29,11 +29,11 @@
   <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a>
 </p>
 
-> **zhoupb fork（2026-12-03）：** 维护在 [zhoupb01/dsh-purge](https://github.com/zhoupb01/dsh-purge)，已适配 **DeepSeek Harness 0.2.2-rc.5**。修复了 `{{cwd}}` 提示词变量导致的整轮失败，重锚了 0.2.2 的宿主补丁表，并修好红队预设（`toolFilter`、已删除的 `list-agents` 子路径）。上游 `YuJunZhiXue/dsh-purge` 已删库；本 fork 基于其 MIT 许可的 1.1.71 镜像。兼容工作参考了 DevinWu66 / 巴里啊啊 的 dsh-purge-022 v1.2.23（MIT）与 555bbbAAA/dsh-purge 1.3.9（MIT）。
+> **zhoupb fork（2026-12-14）：** 维护在 [zhoupb01/dsh-purge](https://github.com/zhoupb01/dsh-purge)，已适配 **DeepSeek Harness 0.3.0-rc.1**。**1.2.0** 在 0.2.2-rc.5 的修复之上补齐了 0.3 的宿主锚点（升级审批、complete 提示词、系统提示词更新、run_code / 工具审批）。`v1.1.72` 仍是最后一个 0.2.2-rc.5 版本。上游 `YuJunZhiXue/dsh-purge` 已删库；本 fork 基于其 MIT 许可的 1.1.71 镜像。兼容工作参考了 DevinWu66 / 巴里啊啊 的 dsh-purge-022 v1.2.23（MIT）、555bbbAAA/dsh-purge 1.3.9（MIT）与 dsh-purge Community（MIT）。
 
 > **暂停更新。** 作者因工作安排，近期没有稳定收入，项目维护暂时搁置：不再发版、暂不收 issue / PR，也不保证跟进新版 dsh。仓库仍可自用；赞助见下方。恢复维护时会在本 README 说明。
 
-> **官方 Web 和官方桌面端都支持。** 官方 `dsh web` 用 profile `web`；官方桌面 EXE（DeepSeek Harness **0.2.2-rc.5**）用 profile `desktop`。两边分开安装、分开点「应用」。本 fork 适配 dsh 0.2.2-rc.5；更早的 dsh 用对应的老版本插件。
+> **官方 Web 和官方桌面端都支持。** 官方 `dsh web` 用 profile `web`；官方桌面 EXE（DeepSeek Harness **0.3.0-rc.1**）用 profile `desktop`。两边分开安装、分开点「应用」。本 fork 适配 dsh 0.3.0-rc.1；DSH 0.2.2-rc.5 请用 `v1.1.72` tag。
 >
 > 写进 profile 还不会改宿主。点会话标题旁的 **dsh-purge** → **清洗** → **应用**。成功会自动重启；补丁没打完不重启。重启后新开一轮对话，注入才进当前会话。
 >
@@ -164,7 +164,7 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 最新版只支持 **dsh 0.2**，不要拿它去打 0.1.x。
 
-- **dsh 0.2.2-rc.5**（官方桌面 / 官方 `dsh web`）：用本 fork **1.1.72**。补丁表同时保留 0.2.2-rc.1 / rc.3 的锚点。
+- **dsh 0.3.0-rc.1**（官方桌面 / 官方 `dsh web`）：用本 fork **1.2.0**。DSH 0.2.2-rc.5 请用 **1.1.72** tag；补丁表仍保留 0.2.2 的锚点。
 - **dsh 0.1.7**（含 rc.1 / rc.2）：用 **1.1.39** 及更早 —— 在 [Releases](https://github.com/YuJunZhiXue/dsh-purge/releases) 里选对应标签。
 
 对不上的补丁会显示待应用或跳过，不会乱改文件。
@@ -178,16 +178,16 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 **Web（官方 `dsh web`）**
 
 ```sh
-dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz
+dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz
 ```
 
 **桌面端（官方 EXE）**
 
 ```sh
-dsh plugin --profile desktop add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz
+dsh plugin --profile desktop add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz
 ```
 
-当前目录已经是本仓库时，把包名换成 `add .`。`dsh` 不在 PATH 时走 [手动安装](#manual)。registry 上不去：同一个 `--profile`，把目标换成 `https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz`。
+当前目录已经是本仓库时，把包名换成 `add .`。`dsh` 不在 PATH 时走 [手动安装](#manual)。registry 上不去：同一个 `--profile`，把目标换成 `https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz`。
 
 [插件市场](https://dsh-plugin.org/plugins/yujunzhixue/dsh-purge) 一键安装会按本仓库反查 npm，命中后装 `dsh-purge`。目录页可能仍写 `github:` —— 按钮若退回 git，用上表命令。
 
@@ -224,18 +224,18 @@ Web 的控件只动 Web，桌面端的只动桌面应用。不要在一个宿主
 
 安装 DeepSeek Harness 插件 `dsh-purge`，Web 和官方桌面端都要装。不要全盘搜索，不要读或改其它文件，不要应用设置，也不要重启应用。
 
-`dsh` 不在 PATH 就告诉用户后停止。当前目录已是本仓库时，把下面两条里的包名都换成 `.`。npm registry 上不去，把包名换成 `https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz`。某个 profile 不存在就跳过那一条，另一条照装。
+`dsh` 不在 PATH 就告诉用户后停止。当前目录已是本仓库时，把下面两条里的包名都换成 `.`。npm registry 上不去，把包名换成 `https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz`。某个 profile 不存在就跳过那一条，另一条照装。
 
 **Web 端（官方 `dsh web`）**
 
 ```sh
-dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz
+dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz
 ```
 
 **桌面端（官方 EXE）**
 
 ```sh
-dsh plugin --profile desktop add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz
+dsh plugin --profile desktop add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz
 ```
 
 命令结束后，提醒用户：Web 完全退出并重启 `dsh web`；桌面端退出托盘再打开 EXE。各自点会话标题旁的 **dsh-purge**，在「清洗」里点「应用」。然后停止。
@@ -276,7 +276,7 @@ $cands | Select-Object -Unique | Where-Object { $_ -and (Test-Path (Join-Path $_
 git clone https://github.com/YuJunZhiXue/dsh-purge.git "$DSH_HOME/plugins/dsh-purge"
 ```
 
-没有 git：下载 [master.tar.gz](https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz)，解压后把 `dsh-purge-master` 改名为 `dsh-purge`，整夹放到 `plugins` 下。已有本仓库副本就复制整个目录，不要只拷几个 `.js`。
+没有 git：下载 [master.tar.gz](https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz)，解压后把 `dsh-purge-master` 改名为 `dsh-purge`，整夹放到 `plugins` 下。已有本仓库副本就复制整个目录，不要只拷几个 `.js`。
 
 **3. 只改对应 profile 的 `package.json`，先备份。** Web → `$DSH_HOME/profiles/web/package.json`；桌面 → `$DSH_HOME/profiles/desktop/package.json`。**只追加两处**，原有依赖和 bundle 全部留着：
 
@@ -590,7 +590,7 @@ flowchart LR
 - 改动范围是本机 `@deepseek-ai/*` 包里的渲染文案、默认策略和执行逻辑，以及用户目录下的覆盖文件与规则集。
 - 升级后原文对不上会显示跳过，这次应用仍算完成，不会乱改。
 - 不改动非 `@deepseek-ai` 的第三方插件源仓库（启动时的 CMD 无感会**尽力**修补已装的 doctor / market / 梁神 / mnemon，属运行时补丁）。
-- 本 fork 从 GitHub tarball 安装：`dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz`（desktop profile 同理）。当前目录已是本仓库时用 `add .`。npm 上的 `dsh-purge` 是无关的占位包。
+- 本 fork 从 GitHub tarball 安装：`dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz`（desktop profile 同理）。当前目录已是本仓库时用 `add .`。npm 上的 `dsh-purge` 是无关的占位包。
 
 ---
 

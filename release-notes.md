@@ -1,3 +1,21 @@
+# 1.2.0
+
+## 中文
+
+- 版本 **1.2.0**（zhoupb fork）。适配 DeepSeek Harness **0.3.0-rc.1**。
+- 新增 0.3 宿主锚点：`approveEscalation`（#13/#14/#35）、repeat-tool-reminder（#18）、complete 提示词保留注入（#40）、system prompt 每步替换（#55）、run_code 提示词（#60）、工具审批 fail-open（#62）、messages system 字段（#72）。
+- 目标文件跟着 0.3 的拆包更新：`dsh-tool-registry-ptc`、`dsh-tools/lib/shared-*.js`、`dsh-system-prompt`。
+- 1.1.72 的 0.2.2-rc.5 兼容层保留在补丁表里；0.2.2 用户继续用 `v1.1.72` tag。
+- 实测 0.3.0-rc.1 解包宿主：64 条 applied / 7 条 already / 0 条失败（#88 为可选且 0.3 无对应锚点）；49 个被打 JS `node --check` 全过；红队预设 registered（19 个插件，0 broken）；headless 实跑正常，system prompt 中可见注入文本。
+
+## English
+
+- **1.2.0** (zhoupb fork), adapted for DeepSeek Harness **0.3.0-rc.1**.
+- Added 0.3 host anchors: `approveEscalation` (#13/#14/#35), repeat-tool-reminder (#18), complete-prompt inject retention (#40), per-step system prompt replacement (#55), run_code guidance (#60), tool-approval fail-open (#62), messages system field (#72).
+- Target files follow the 0.3 package splits: `dsh-tool-registry-ptc`, `dsh-tools/lib/shared-*.js`, `dsh-system-prompt`.
+- The 1.1.72 0.2.2-rc.5 layer remains in the patch table; DSH 0.2.2 users keep using the `v1.1.72` tag.
+- Verified on 0.3.0-rc.1: 64 applied / 7 already / 0 failed on the extracted host (#88 is optional and has no 0.3 anchor); 49 patched JS files pass `node --check`; red-team preset registered with 19 plugins and 0 broken; headless run works and the system prompt contains the injected text.
+
 # 1.1.72
 
 ## 中文

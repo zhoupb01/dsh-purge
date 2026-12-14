@@ -3,7 +3,8 @@
 本仓库原本是 **[YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge)** 的**全量镜像（mirror）**，
 由 [@mmparko](https://github.com/mmparko) 在上游宣布删库前完整备份，用于存档与分发。
 **2026-12-03 起由 [@zhoupb01](https://github.com/zhoupb01) 接手维护为兼容 fork**：
-新增 DSH 0.2.2-rc.5 适配（`{{cwd}}` 修复、宿主补丁锚点、红队预设修复），其余原始内容与署名不变。
+新增 DSH 0.2.2-rc.5 适配（`{{cwd}}` 修复、宿主补丁锚点、红队预设修复），
+2026-12-14 又补上 DSH 0.3.0-rc.1 适配（版本 1.2.0），其余原始内容与署名不变。
 具体改动见 [COMPAT-NOTICE.md](./COMPAT-NOTICE.md)。
 
 ---

@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness cybersecurity red-team tool (dsh-purge)</h1>
 
-<p align="center"><strong>Version 1.1.72 · zhoupb fork for DSH 0.2.2-rc.5</strong></p>
+<p align="center"><strong>Version 1.2.0 · zhoupb fork for DSH 0.3.0-rc.1</strong></p>
 
 <p align="center">
   <em>DeepSeek Harness jailbreak: every model, swap prompts per model. Default prompt for 小码酱. Please star ⭐ If you build on this, see Attribution required.</em>
@@ -15,7 +15,7 @@
   <a href="https://github.com/YuJunZhiXue/dsh-purge/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-65a30d?style=flat" alt="MIT license"></a>
   <a href="https://awesome-dsh-plugin.com"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="awesome · DSH plugin"></a>
   <a href="https://deepseek.stream/plugins/dsh-purge"><img src="https://img.shields.io/badge/Hub-dsh--purge-1a73e8" alt="DeepSeek Harness Hub"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
+  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.3.0--rc.1-blue" alt="DSH"></a>
   <br>
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
@@ -29,11 +29,11 @@
   <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a>
 </p>
 
-> **zhoupb fork (2026-12-03):** maintained at [zhoupb01/dsh-purge](https://github.com/zhoupb01/dsh-purge), patched for **DeepSeek Harness 0.2.2-rc.5**. It fixes the `{{cwd}}` prompt-variable crash, re-anchors the host patch table for 0.2.2, and repairs the red-team preset (`toolFilter`, removed `list-agents` subpath). Upstream `YuJunZhiXue/dsh-purge` is deleted; this fork is based on its MIT-licensed 1.1.71 mirror. Compatibility work is derived from dsh-purge-022 v1.2.23 by DevinWu66 / 巴里啊啊 (MIT) and 555bbbAAA/dsh-purge 1.3.9 (MIT).
+> **zhoupb fork (2026-12-14):** maintained at [zhoupb01/dsh-purge](https://github.com/zhoupb01/dsh-purge), patched for **DeepSeek Harness 0.3.0-rc.1**. Version **1.2.0** adds 0.3 host anchors (escalation, complete prompt, system prompt updates, run_code / tool approval) on top of the 0.2.2-rc.5 work. The `v1.1.72` tag remains the last 0.2.2-rc.5 release. Upstream `YuJunZhiXue/dsh-purge` is deleted; this fork is based on its MIT-licensed 1.1.71 mirror. Compatibility work is derived from dsh-purge-022 v1.2.23 by DevinWu66 / 巴里啊啊 (MIT), 555bbbAAA/dsh-purge 1.3.9 (MIT), and dsh-purge Community (MIT).
 
 > **Updates paused.** The author has no steady income for now because of work. Maintenance is on hold: no new releases, issues / PRs are not taken, and new dsh versions are not guaranteed. The repo stays usable; see Sponsor below. When maintenance resumes, this README will say so.
 
-> **Official Web and the official desktop app are both supported.** Official `dsh web` uses profile `web`. The official desktop EXE (DeepSeek Harness **0.2.2-rc.5**) uses profile `desktop`. Install and Apply them separately. This fork targets dsh 0.2.2-rc.5; older dsh builds need the matching older plugin.
+> **Official Web and the official desktop app are both supported.** Official `dsh web` uses profile `web`. The official desktop EXE (DeepSeek Harness **0.3.0-rc.1**) uses profile `desktop`. Install and Apply them separately. This fork targets dsh 0.3.0-rc.1; for DSH 0.2.2-rc.5 use the `v1.1.72` tag.
 >
 > Adding the plugin to a profile does not patch the host. Click **dsh-purge** beside the session title → **Clean** → **Apply**. A successful Apply restarts; an unfinished Apply does not. After the restart, start a new chat — that is when the inject enters the session.
 >
@@ -164,7 +164,7 @@ WeChat name **「老张的ai科技」**, same handle as the live-room viewer boa
 
 The latest plugin supports **dsh 0.2** only — do not apply it to 0.1.x.
 
-- **dsh 0.2.2-rc.5** (official desktop / official `dsh web`): use this fork **1.1.72**. The patch table also carries 0.2.2-rc.1 / rc.3 anchors.
+- **dsh 0.3.0-rc.1** (official desktop / official `dsh web`): use this fork **1.2.0**. For DSH 0.2.2-rc.5 use the **1.1.72** tag; its 0.2.2 anchors remain in the table.
 - **dsh 0.1.7** (incl. rc.1 / rc.2): use **1.1.39** or older — pick the tag on [Releases](https://github.com/YuJunZhiXue/dsh-purge/releases).
 
 Unmatched patches stay pending or skipped; nothing is rewritten blindly.
@@ -178,16 +178,16 @@ Web and the official desktop EXE are the two maintained hosts. **Install both. A
 **Web (official `dsh web`)**
 
 ```sh
-dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz
+dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz
 ```
 
 **Desktop (official EXE)**
 
 ```sh
-dsh plugin --profile desktop add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz
+dsh plugin --profile desktop add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz
 ```
 
-If this directory is already a clone, use `add .` instead of the package name. If `dsh` is not on PATH, use [Manual install](#manual). Registry blocked: add `https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz` with the same `--profile`.
+If this directory is already a clone, use `add .` instead of the package name. If `dsh` is not on PATH, use [Manual install](#manual). Registry blocked: add `https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz` with the same `--profile`.
 
 Hub one-click on [dsh-plugin.org](https://dsh-plugin.org/plugins/yujunzhixue/dsh-purge) searches npm for this repository and installs `dsh-purge`. The catalog line may still show `github:` — use the command above if the button falls back to git.
 
@@ -224,18 +224,18 @@ Paste the block below to a local assistant. It should only run the install comma
 
 Install the DeepSeek Harness plugin `dsh-purge` into both the Web profile and the official desktop profile. Do not scan the whole disk, do not read or edit other files, do not apply settings, and do not restart the app.
 
-If `dsh` is not on PATH, tell the user and stop. If this directory is already a clone, use `.` instead of the package name in both commands. If the npm registry is blocked, use `https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz`. If one profile is missing, skip that command and still install the other.
+If `dsh` is not on PATH, tell the user and stop. If this directory is already a clone, use `.` instead of the package name in both commands. If the npm registry is blocked, use `https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz`. If one profile is missing, skip that command and still install the other.
 
 **Web (official `dsh web`)**
 
 ```sh
-dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz
+dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz
 ```
 
 **Desktop (official EXE)**
 
 ```sh
-dsh plugin --profile desktop add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz
+dsh plugin --profile desktop add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz
 ```
 
 After the commands finish, tell the user to fully quit and restart `dsh web`, and to quit the desktop tray then reopen the EXE. On each host, open **dsh-purge** beside the session title and **Apply** on **Clean**. Then stop.
@@ -276,7 +276,7 @@ $cands | Select-Object -Unique | Where-Object { $_ -and (Test-Path (Join-Path $_
 git clone https://github.com/YuJunZhiXue/dsh-purge.git "$DSH_HOME/plugins/dsh-purge"
 ```
 
-Without git: download [master.tar.gz](https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz), extract, rename `dsh-purge-master` → `dsh-purge`, and place it under `plugins`. If you already have a clone, copy the whole tree — not a few `.js` files.
+Without git: download [master.tar.gz](https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz), extract, rename `dsh-purge-master` → `dsh-purge`, and place it under `plugins`. If you already have a clone, copy the whole tree — not a few `.js` files.
 
 **3. Edit only that profile's `package.json` — back it up first.** Web → `$DSH_HOME/profiles/web/package.json`; desktop → `$DSH_HOME/profiles/desktop/package.json`. Add **only two things**, keeping every existing dependency and bundle:
 
@@ -581,7 +581,7 @@ What changed, and the zip, are on [Releases](https://github.com/YuJunZhiXue/dsh-
 - Scope is rendered copy, defaults, and runtime logic inside local `@deepseek-ai/*` packages, plus override files and rule sets under the harness home.
 - After an upgrade, unmatched originals show as skipped. Apply still completes, and those files are left unchanged.
 - Third-party plugin *source repos* outside `@deepseek-ai` are left alone (CMD silence may **best-effort** patch installed doctor / market / liangshen / mnemon at runtime).
-- Install this fork from its GitHub tarball: `dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.1.72.tar.gz` (or the `desktop` profile). From this repo, use `add .`. The npm name `dsh-purge` is an unrelated placeholder.
+- Install this fork from its GitHub tarball: `dsh plugin --profile web add https://github.com/zhoupb01/dsh-purge/archive/refs/tags/v1.2.0.tar.gz` (or the `desktop` profile). From this repo, use `add .`. The npm name `dsh-purge` is an unrelated placeholder.
 
 ---
 
